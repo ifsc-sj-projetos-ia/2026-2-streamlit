@@ -1,0 +1,7 @@
+.venv/
+.local-deps/
+__pycache__/
+.ipynb_checkpoints/
+data/*.csv
+resultados/semana_3/modelo.joblib
+resultados/analise_validacao.json
