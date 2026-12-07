@@ -16,15 +16,15 @@ O projeto investiga se contagens e durações de visitas a páginas, mês, fim d
 
 A [base do UCI](https://archive.ics.uci.edu/dataset/468/online%2Bshoppers%2Bpurchasing%2Bintention%2Bdataset), de Sakar e Kastro, contém 12.330 sessões, incluindo 1.908 compras. A divisão reservou 2.479 sessões para teste e usou 9.851 para desenvolvimento. Sessões com entradas idênticas permaneceram juntas na divisão e nas cinco dobras. `PageValues` foi excluída porque seu cálculo está associado a transações.
 
-A floresta aleatória com 100 árvores, profundidade máxima 8 e mínimo de cinco amostras por folha obteve 0,3553 de Average Precision média na validação. A melhor regressão logística obteve 0,2908 e a referência obteve 0,1553. O maior F1 nas previsões fora da dobra definiu o limiar de 0,2088. O modelo selecionado foi reajustado no desenvolvimento e avaliado no teste reservado.
+A floresta aleatória com 100 árvores, profundidade máxima 8 e mínimo de cinco amostras por folha obteve 0,3558 de Average Precision média na validação. A melhor regressão logística obteve 0,2908 e a referência obteve 0,1553. O maior F1 nas previsões fora da dobra definiu o limiar de 0,2095. O modelo selecionado foi reajustado no desenvolvimento e avaliado no teste reservado.
 
 ## Resultados no teste
 
 | Average Precision | Precisão | Revocação | F1 |
 |---:|---:|---:|---:|
-| 0,3579 | 32,8% | 49,9% | 0,3954 |
+| 0,3545 | 32,9% | 49,6% | 0,3954 |
 
-O modelo identificou 189 compras, deixou passar 190 e gerou 388 alertas em sessões sem compra. A revocação foi de 72,9% para visitantes novos e 42,8% para recorrentes. A diferença descreve este teste e merece validação com outros dados. A [avaliação completa](resultados/semana_3/avaliacao.md) inclui a matriz e exemplos de erros.
+O modelo identificou 188 compras, deixou passar 191 e gerou 384 alertas em sessões sem compra. A revocação foi de 72,9% para visitantes novos e 42,5% para recorrentes. A diferença descreve este teste e merece validação com outros dados. A [avaliação completa](resultados/semana_3/avaliacao.md) inclui a matriz e exemplos de erros.
 
 ## Ética e limitações
 
