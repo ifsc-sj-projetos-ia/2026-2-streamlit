@@ -112,16 +112,34 @@ class TesteInterface(unittest.TestCase):
         self.assertIn("Páginas de produto", app.error[0].value)
         self.assertIn("Tempo em páginas de produto", app.error[0].value)
 
+    def test_formulario_rejeita_duracao_positiva_com_zero_paginas(self):
+        app = self.abrir_app()
+        app.radio(key="modo").set_value("Simular sessão").run()
+        app.number_input(key="ProductRelated_Duration").set_value(600.0)
+        app.number_input(key="Informational_Duration").set_value(10.0)
+        app.button[0].click().run()
+        self.assertFalse(app.exception or app.metric)
+        self.assertEqual(len(app.error), 1)
+        self.assertIn("Tempo em páginas de produto", app.error[0].value)
+        self.assertIn("Tempo em páginas informativas", app.error[0].value)
+
+        app.number_input(key="ProductRelated").set_value(1)
+        app.number_input(key="Informational_Duration").set_value(0.0)
+        app.button[0].click().run()
+        self.assertFalse(app.exception or app.error)
+        self.assertEqual(len(app.metric), 2)
+
     def test_avaliacao_exibe_os_dois_graficos(self):
         app = self.abrir_app()
         app.radio(key="modo").set_value("Avaliação").run()
         self.assertFalse(app.exception, app.exception)
         self.assertEqual(len(app.get("imgs")), 2)
 
-    @unittest.skipUnless(ARQUIVO_ANALISE.is_file(), "Gere a análise com analise_validacao.py")
     def test_analise_atualiza_capacidade_e_exibe_tabelas(self):
+        self.assertTrue(ARQUIVO_ANALISE.is_file(), "Gere a análise com python analise_validacao.py")
         app = self.abrir_app()
         app.radio(key="modo").set_value("Análise da validação").run()
+        self.assertEqual(app.slider(key="capacidade").value, 50)
         for capacidade in (50, 100, 200):
             app.slider(key="capacidade").set_value(capacidade).run()
             self.assertFalse(app.exception, app.exception)

@@ -127,6 +127,17 @@ def mostrar_formulario(artefato, meses):
         if invalidos:
             st.error(f"Informe valores finitos e não negativos em {', '.join(invalidos)}.")
             return
+        duracoes_sem_paginas = [
+            CAMPOS[f"{categoria}_Duration"]
+            for categoria in NUMERICAS[::2]
+            if valores[categoria] == 0 and valores[f"{categoria}_Duration"] > 0
+        ]
+        if duracoes_sem_paginas:
+            st.error(
+                "A duração deve ser zero nas categorias sem páginas visitadas. "
+                f"Revise os campos {', '.join(duracoes_sem_paginas)}."
+            )
+            return
         escore = pontuar(artefato, pd.DataFrame([valores]))[0]
         mostrar_resultado(escore, artefato["limiar"])
 
@@ -189,7 +200,7 @@ def mostrar_analise():
     capacidade, variaveis, visitantes = st.tabs(["Capacidade", "Grupos de variáveis", "Tipos de visitante"])
     with capacidade:
         st.write("Escolha quantas sessões a loja pode revisar. O simulador prioriza as maiores pontuações.")
-        quantidade = st.slider("Sessões a revisar", 1, len(registros), min(100, len(registros)), key="capacidade")
+        quantidade = st.slider("Sessões a revisar", 1, len(registros), min(50, len(registros)), key="capacidade")
         resultado = avaliar_capacidade(registros, quantidade)
         for coluna, (rotulo, valor) in zip(st.columns(4), (
             ("Compras encontradas", resultado["encontradas"]),
